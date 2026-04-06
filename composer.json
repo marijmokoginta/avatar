@@ -1,0 +1,12 @@
+{
+    "name": "m2code/avatar",
+    "description": "Flexible and deterministic avatar generator",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "M2Code\\Avatar\\": "src/"
+        }
+    },
+    "require": {}
+}
