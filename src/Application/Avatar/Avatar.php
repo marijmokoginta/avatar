@@ -5,43 +5,18 @@ declare(strict_types=1);
 namespace M2Code\Avatar\Application\Avatar;
 
 use M2Code\Avatar\Core\Resolvers\AvatarGeneratorResolver;
-use M2Code\Avatar\Domain\ValueObjects\AvatarResult;
 
+/**
+ * Compatibility entrypoint for direct usage.
+ *
+ * For Laravel integration and best DX, prefer using the Avatar Facade.
+ */
 class Avatar
 {
-    protected string $seed;
-
-    protected string $driver = 'initial';
-
-    protected array $options = [];
-
-    public static function make(string $seed): self
+    public static function make(string $seed): AvatarBuilder
     {
-        $instance = new self();
-        $instance->seed = $seed;
+        $manager = new AvatarManager(new AvatarGeneratorResolver());
 
-        return $instance;
-    }
-
-    public function driver(string $driver): self
-    {
-        $this->driver = $driver;
-
-        return $this;
-    }
-
-    public function options(array $options): self
-    {
-        $this->options = $options;
-
-        return $this;
-    }
-
-    public function generate(): AvatarResult
-    {
-        $resolver = new AvatarGeneratorResolver();
-        $generator = $resolver->resolve($this->driver);
-
-        return $generator->generate($this->seed, $this->options);
+        return $manager->make($seed);
     }
 }

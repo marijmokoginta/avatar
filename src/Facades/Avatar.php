@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace M2Code\Avatar\Facades;
 
-use M2Code\Avatar\Application\Avatar\Avatar as AvatarApplication;
+use Illuminate\Support\Facades\Facade;
+use M2Code\Avatar\Application\Avatar\AvatarBuilder;
 
-class Avatar
+/**
+ * @method static AvatarBuilder make(string $seed)
+ */
+class Avatar extends Facade
 {
-    public static function make(string $seed): AvatarApplication
+    protected static function getFacadeAccessor(): string
     {
-        return AvatarApplication::make($seed);
+        return 'avatar';
     }
 }

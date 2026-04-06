@@ -11,4 +11,9 @@ class AvatarResult
         public string $mime,
         public string $content
     ) {}
+
+    public function toBase64(): string
+    {
+        return 'data:' . $this->mime . ';base64,' . base64_encode($this->content);
+    }
 }
