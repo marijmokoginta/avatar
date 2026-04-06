@@ -1,0 +1,24 @@
+# Dependencies
+/vendor/
+
+# Test and coverage artifacts
+.phpunit.result.cache
+.phpunit.cache/
+coverage/
+build/
+
+# Pest temp artifacts
+/vendor/pestphp/pest/.temp/
+
+# Environment and logs
+.env
+.env.*
+*.log
+
+# IDE/editor
+/.idea/
+/.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
