@@ -11,7 +11,7 @@ composer require m2code/avatar
 ## Laravel Usage (Facade)
 
 ```php
-use Avatar;
+use M2Code\Avatar\Facades\Avatar;
 
 $result = Avatar::make('Marij Mokoginta')->generate();
 
@@ -19,6 +19,12 @@ echo $result->type;    // svg
 echo $result->mime;    // image/svg+xml
 echo $result->content; // SVG content
 echo $result->toBase64();
+```
+
+Or use Laravel alias directly:
+
+```php
+$result = \Avatar::make('Marij Mokoginta')->generate();
 ```
 
 ## Standalone Usage (No Laravel)
